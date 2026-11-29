@@ -19,6 +19,7 @@ import androidx.compose.runtime.LaunchedEffect
 import com.google.android.gms.maps.CameraUpdateFactory
 import androidx.compose.ui.graphics.Color
 import com.google.maps.android.compose.Polygon
+import com.google.maps.android.compose.Polyline
 
 @Composable
 fun MapScreen() {
@@ -106,6 +107,12 @@ fun MapScreen() {
                 strokeColor = Color.Red,
                 fillColor = Color.Blue.copy(alpha = 0.3f),
                 strokeWidth = 5f
+            )
+
+            Polyline(
+                points = locations,
+                color = Color.Green,
+                width = 8f
             )
         }
     }
