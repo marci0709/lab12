@@ -15,6 +15,8 @@ import androidx.compose.ui.platform.LocalContext
 import android.graphics.BitmapFactory
 import android.graphics.Bitmap
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.LaunchedEffect
+import com.google.android.gms.maps.CameraUpdateFactory
 
 @Composable
 fun MapScreen() {
@@ -22,6 +24,13 @@ fun MapScreen() {
 
     val cameraPositionState = rememberCameraPositionState {
         position = CameraPosition.fromLatLngZoom(arequipaLocation, 12f)
+    }
+
+    LaunchedEffect(Unit) {
+        cameraPositionState.animate(
+            update = CameraUpdateFactory.newLatLngZoom(LatLng(-16.2520984, -71.6836503), 12f),
+            durationMs = 3000
+        )
     }
 
     Box(modifier = Modifier.fillMaxSize()) {
