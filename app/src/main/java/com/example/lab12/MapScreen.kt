@@ -39,8 +39,15 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import com.google.maps.android.compose.MapUiSettings
+import android.annotation.SuppressLint
+import androidx.compose.material3.Button
+import androidx.compose.runtime.rememberCoroutineScope
+import com.google.android.gms.location.LocationServices
+import com.google.android.gms.location.Priority
+import kotlinx.coroutines.launch
 
 @Composable
+@SuppressLint("MissingPermission")
 fun MapScreen() {
     val arequipaLocation = LatLng(-16.4040102, -71.559611) // Arequipa, Perú
     val context = LocalContext.current
@@ -101,6 +108,10 @@ fun MapScreen() {
         LatLng(-16.399299, -71.536721)
     )
 
+    val fusedClient = remember { LocationServices.getFusedLocationProviderClient(context) }
+    var miUbicacion by remember { mutableStateOf<LatLng?>(null) }
+    val scope = rememberCoroutineScope()
+
     Box(modifier = Modifier.fillMaxSize()) {
         GoogleMap(
             modifier = Modifier.fillMaxSize(),
@@ -123,6 +134,14 @@ fun MapScreen() {
                 icon = iconoPikachu,
                 title = "Arequipa, Perú"
             )
+
+            miUbicacion?.let { punto ->
+                Marker(
+                    state = rememberMarkerState(key = punto.toString(), position = punto),
+                    title = "Estoy aqui",
+                    snippet = "${punto.latitude}, ${punto.longitude}"
+                )
+            }
 
             val locations = listOf(
                 LatLng(-16.433415, -71.5442652), // JLByR
@@ -183,6 +202,31 @@ fun MapScreen() {
                     label = { Text(nombre) }
                 )
             }
+        }
+
+        Button(
+            onClick = {
+                if (hasLocationPermission) {
+                    fusedClient.getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+                        .addOnSuccessListener { location ->
+                            if (location != null) {
+                                val punto = LatLng(location.latitude, location.longitude)
+                                miUbicacion = punto
+                                scope.launch {
+                                    cameraPositionState.animate(
+                                        CameraUpdateFactory.newLatLngZoom(punto, 16f),
+                                        1500
+                                    )
+                                }
+                            }
+                        }
+                }
+            },
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 32.dp)
+        ) {
+            Text("Mi ubicacion")
         }
     }
 }
