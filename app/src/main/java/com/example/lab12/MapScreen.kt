@@ -20,6 +20,11 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import androidx.compose.ui.graphics.Color
 import com.google.maps.android.compose.Polygon
 import com.google.maps.android.compose.Polyline
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import com.google.maps.android.compose.MapProperties
+import com.google.maps.android.compose.MapType
 
 @Composable
 fun MapScreen() {
@@ -35,6 +40,8 @@ fun MapScreen() {
             durationMs = 3000
         )
     }
+
+    var mapType by remember { mutableStateOf(MapType.NORMAL) }
 
     val mallAventuraPolygon = listOf(
         LatLng(-16.432292, -71.509145),
@@ -60,7 +67,8 @@ fun MapScreen() {
     Box(modifier = Modifier.fillMaxSize()) {
         GoogleMap(
             modifier = Modifier.fillMaxSize(),
-            cameraPositionState = cameraPositionState
+            cameraPositionState = cameraPositionState,
+            properties = MapProperties(mapType = mapType)
         ) {
             val context = LocalContext.current
             val iconoPikachu = remember {
