@@ -25,6 +25,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.MapType
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Text
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 
 @Composable
 fun MapScreen() {
@@ -122,6 +130,27 @@ fun MapScreen() {
                 color = Color.Green,
                 width = 8f
             )
+        }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .statusBarsPadding()
+                .padding(top = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            listOf(
+                "Normal" to MapType.NORMAL,
+                "Satelite" to MapType.SATELLITE,
+                "Terreno" to MapType.TERRAIN,
+                "Hibrido" to MapType.HYBRID
+            ).forEach { (nombre, tipo) ->
+                FilterChip(
+                    selected = mapType == tipo,
+                    onClick = { mapType = tipo },
+                    label = { Text(nombre) }
+                )
+            }
         }
     }
 }
