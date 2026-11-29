@@ -11,6 +11,10 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.rememberCameraPositionState
 import com.google.maps.android.compose.rememberMarkerState
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
+import androidx.compose.ui.platform.LocalContext
+import android.graphics.BitmapFactory
+import android.graphics.Bitmap
+import androidx.compose.runtime.remember
 
 @Composable
 fun MapScreen() {
@@ -25,9 +29,17 @@ fun MapScreen() {
             modifier = Modifier.fillMaxSize(),
             cameraPositionState = cameraPositionState
         ) {
+            val context = LocalContext.current
+            val iconoPikachu = remember {
+                val bitmap = BitmapFactory.decodeResource(context.resources, R.drawable.pikachu_)
+                BitmapDescriptorFactory.fromBitmap(
+                    Bitmap.createScaledBitmap(bitmap, 96, 96, false)
+                )
+            }
+
             Marker(
                 state = rememberMarkerState(position = arequipaLocation),
-                icon = BitmapDescriptorFactory.defaultMarker(BitmapDescriptorFactory.HUE_BLUE),
+                icon = iconoPikachu,
                 title = "Arequipa, Perú"
             )
         }
